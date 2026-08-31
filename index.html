@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1B22">
+  <meta name="description" content="Infinite Lifestyle & Culture — Premium Dining, Santoshpur, Kolkata. Mughlai, Bengali, Chinese, Continental & more.">
+  <title>Infinite Lifestyle &amp; Culture — Menu 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<header class="hero">
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark mode">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"></path>
+    </svg>
+  </button>
+  <div class="hero-badge">✦ Premium Dining · Santoshpur, Kolkata ✦</div>
+  <div class="hero-name"><span class="hl">INFINITE</span><br>LIFESTYLE</div>
+  <span class="hero-cafe">&amp; Culture</span>
+  <div class="hero-tagline">Where Every Meal is an Experience · Art · Flavour · Life</div>
+  <div class="hero-divider"></div>
+</header>
+
+<!-- ══════════════════════════════════
+     NAV + SEARCH BAR
+══════════════════════════════════ -->
+<div class="sticky-shell" id="stickyShell">
+  <div class="nav-wrap">
+    <nav class="nav" role="tablist" aria-label="Menu sections">
+      <button class="nav-btn active" data-section="home">Home</button>
+      <button class="nav-btn" data-section="signature">✦ Signature</button>
+      <button class="nav-btn" data-section="sundaes">Sundaes</button>
+      <button class="nav-btn" data-section="mughlai">Mughlai</button>
+      <button class="nav-btn" data-section="indian">Indian</button>
+      <button class="nav-btn" data-section="bengali">Bengali</button>
+      <button class="nav-btn" data-section="chinese">Chinese</button>
+      <button class="nav-btn" data-section="continental">Continental</button>
+      <button class="nav-btn" data-section="southindian">South Indian</button>
+      <button class="nav-btn" data-section="beverages">Beverages</button>
+      <button class="nav-btn" data-section="cakes">Cakes</button>
+    </nav>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-shell">
+    <div class="search-box" id="searchBox" role="search">
+      <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search dishes, e.g. biryani, sundae, pasta…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search menu"
+        aria-autocomplete="list"
+        aria-controls="searchDropdown"
+        aria-expanded="false"
+      >
+      <button class="search-clear" id="searchClear" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 16 16" fill="none">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <span class="search-count" id="searchCount" hidden></span>
+    </div>
+
+    <!-- FILTER CHIPS -->
+    <div class="filter-chips" id="filterChips">
+      <button class="chip chip-all active" data-filter="all">All</button>
+      <button class="chip chip-veg"  data-filter="veg">🟢 Veg</button>
+      <button class="chip chip-nonveg" data-filter="nonveg">🔴 Non-Veg</button>
+    </div>
+
+    <!-- SEARCH DROPDOWN -->
+    <div class="search-dropdown" id="searchDropdown" role="listbox" hidden>
+      <div class="sd-header" id="sdHeader"></div>
+      <div class="sd-list"   id="sdList"></div>
+      <div class="sd-footer" id="sdFooter" hidden>
+        <button class="sd-footer-btn" id="sdViewAll">View all results ↓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SEARCH RESULTS PAGE
+══════════════════════════════════ -->
+<div id="searchResults" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Search Results</div>
+    <div class="section-sub" id="searchResultsSub"></div>
+  </div>
+  <div id="searchList"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     HOME
+══════════════════════════════════ -->
+<div id="home" class="section active">
+  <div class="home-intro">
+    <p>Infinite Lifestyle &amp; Culture is where culinary artistry meets soulful ambience. We blend the finest Mughlai, Bengali, Chinese, Continental, and South Indian traditions into a premium dining experience rooted in Kolkata's rich culture.</p>
+    <p>Family-oriented meals crafted with quality, warmth, and a passion for extraordinary taste.</p>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card" data-goto="signature"><span class="icon">⭐</span><div class="label">Signature</div></div>
+    <div class="quick-card" data-goto="sundaes"><span class="icon">🍨</span><div class="label">Sundaes</div></div>
+    <div class="quick-card" data-goto="mughlai"><span class="icon">🍖</span><div class="label">Mughlai</div></div>
+    <div class="quick-card" data-goto="indian"><span class="icon">🍛</span><div class="label">Indian</div></div>
+    <div class="quick-card" data-goto="bengali"><span class="icon">🐟</span><div class="label">Bengali</div></div>
+    <div class="quick-card" data-goto="chinese"><span class="icon">🥢</span><div class="label">Chinese</div></div>
+    <div class="quick-card" data-goto="continental"><span class="icon">🍕</span><div class="label">Continental</div></div>
+    <div class="quick-card" data-goto="southindian"><span class="icon">🫓</span><div class="label">South Indian</div></div>
+    <div class="quick-card" data-goto="beverages"><span class="icon">🥤</span><div class="label">Beverages</div></div>
+    <div class="quick-card" data-goto="cakes"><span class="icon">🎂</span><div class="label">Cakes</div></div>
+  </div>
+
+  <div class="outlets">
+    <h3>📍 Find Us</h3>
+    <div class="outlet-divider"></div>
+    <div class="outlet-row">
+      <span class="outlet-icon">🏠</span>
+      <span><strong>C6-187/336, Santoshpur Station Road</strong><br>PS – Rabindra Nagar, Kolkata 700018<br>Near Arti Diagnostics</span>
+    </div>
+    <div class="outlet-row">
+      <span class="outlet-icon">📞</span>
+      <span>Reservations: <strong>+91 62931 12211</strong></span>
+    </div>
+    <div class="outlet-row">
+      <span class="outlet-icon">✉️</span>
+      <span><strong>infinitelifestyleandculture@gmail.com</strong></span>
+    </div>
+    <div class="outlet-divider"></div>
+    <div class="outlet-social">✦ infinitelifestyleandculture · #InfiniteExperience · #KolkataEats</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SIGNATURE
+══════════════════════════════════ -->
+<div id="signature" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Signature</div>
+    <div class="section-sub">Our most celebrated combos</div>
+  </div>
+
+  <div class="cat-label">Signature Meals</div>
+  <div class="item sig-card"><div class="item-body"><div class="item-name">Mehfil Ka Shaan</div><div class="item-desc">Biryani + Noodles + Kebabs + Baby Naan + Egg + Salad + Raita</div></div><div class="item-price">₹560</div></div>
+  <div class="item sig-card"><div class="item-body"><div class="item-name">Peri Peri Good Biryani</div><div class="item-desc">Biryani Rice + 4 pcs Kebab + Egg</div></div><div class="item-price">₹410</div></div>
+  <div class="item sig-card"><div class="item-body"><div class="item-name">Chilli Chicken + Biryani</div></div><div class="item-price">₹380</div></div>
+  <div class="item sig-card"><div class="item-body"><div class="item-name">Wawa Paneer Dosa</div><div class="item-desc">Paneer Butter Masala + Dosa</div></div><div class="item-price">₹230</div></div>
+  <div class="item sig-card"><div class="item-body"><div class="item-name">Delhiwala</div><div class="item-desc">Butter Chicken + Dosa</div></div><div class="item-price">₹295</div></div>
+
+  <div class="cat-label">Signature Sizzlers</div>
+  <div class="item"><div class="item-body"><div class="item-name">Sir's Sizzler</div><div class="item-desc">Herb Rice + Grilled Chicken + Steamed Veggies + Oven Roasted Potatoes + Mushroom Sauce</div></div><div class="item-price">₹370</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Sizzling China Town Sizzler</div><div class="item-desc">Paneer / Chicken / Prawn</div></div><div class="item-price">₹310/345/450</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Shanghai Sizzler (Veg/Non Veg)</div><div class="item-desc">Mongolian Rice + Schezwan Vegetables + Wok Tossed Veggies + Noodles</div></div><div class="item-price">₹325/365</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Italian Fish Sizzler</div><div class="item-desc">Fish Lemon Butter Garlic + Steamed Veg + Herb Rice</div></div><div class="item-price">₹570</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Grilled Chicken Sizzler</div><div class="item-desc">Grilled Chicken + Herb Butter Rice + Steamed Veggies</div></div><div class="item-price">₹525</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Big Boy Kebab Sizzler</div><div class="item-desc">Veg: Aloo + Paneer + Mushroom + French Fries + Tandoori Roti · Non-Veg: 2 pcs Prawn + 4 pcs Malai Chicken Kebab + Fish Kebab (with Rice or Tandoori Roti + French Fries)</div></div><div class="item-price">₹500/650</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     SUNDAES
+══════════════════════════════════ -->
+<div id="sundaes" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Ice Cream Sundaes</div>
+    <div class="section-sub">Classic &amp; Fun</div>
+  </div>
+
+  <div class="cat-label">Classic Sundaes</div>
+  <div class="item"><div class="item-body"><div class="item-name">As You Like It</div><div class="item-desc">Strawberry + Vanilla + Chocolate + Butterscotch Ice Cream + Fruit Cocktail + Mixed Fruit Syrup + Tutti Frutti Jelly + Nuts</div></div><div class="item-price">₹310</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Dark Temptation Sundae</div><div class="item-desc">Two Scoops Chocolate + One Scoop Vanilla + Brownie + Nuts + Chocolate Wafer + Choco Stick + Chocolate Sauce + Cherry</div></div><div class="item-price">₹335</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Tutti Fruity Sundae</div><div class="item-desc">One Scoop Strawberry + 1 Scoop Vanilla + Fruit Cocktail + Tutti Frutti Jelly + Whipped Cream + Nuts + Wafer</div></div><div class="item-price">₹295</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Zing Zing Sizzler</div><div class="item-desc">Home Made Brownie + 1 Scoop Vanilla + 1 Scoop Chocolate + Sizzling Hot Chocolate Sauce + Cherries</div></div><div class="item-price">₹315</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Moon Rocker</div><div class="item-desc">2 Scoops Butter Scotch + 1 Scoop Vanilla + Chocolate Sauce + Caramel Sauce + Chocolate Chips + Nuts + Cherries + Choco Stick</div></div><div class="item-price">₹310</div></div>
+
+  <div class="cat-label">Fun Sundaes</div>
+  <div class="item"><div class="item-body"><div class="item-name">Cookies N Cream Sundae</div><div class="item-desc">Oreo Cookies + 3 Scoops Vanilla + Covered with Chocolate Fudge</div></div><div class="item-price">₹255</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Nutty Sundae / Coffee Sundae</div><div class="item-desc">Vanilla + Butter Scotch + Chocolate Ice Cream + Nuts + Hot Caramel Fudge / Coffee Sauce</div></div><div class="item-price">₹355</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Tropical Date Sundae</div><div class="item-desc">2 Scoops Mango + 1 Scoop Vanilla + Pineapple Chunks + Syrup Fruit Chunks + Pineapple Sauce</div></div><div class="item-price">₹350</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Noori Sundae</div><div class="item-desc">1 Scoop Mango + 1 Vanilla + 1 Kesar Pasta + 1 Butter Scotch + Custard + Caramel Sauce + Nuts + Tutti Frutti Jelly + Chia Seeds</div></div><div class="item-price">₹330</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Sukoon Sundae</div><div class="item-desc">Vanilla + Strawberry + Strawberry Jelly + Nuts + Fruit Cocktail + Mango Ice Cream</div></div><div class="item-price">₹285</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">2 Sweet Sundae</div><div class="item-desc">2 Scoops – Vanilla / Chocolate / Strawberry. Choose any flavour + Garnish: Tuitty Frutti + Almonds + Chocolate Fudge / Strawberry Sauce</div></div><div class="item-price">₹199</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     MUGHLAI
+══════════════════════════════════ -->
+<div id="mughlai" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Mughlai</div>
+    <div class="section-sub">Biryani &amp; Tandoori</div>
+  </div>
+
+  <div class="cat-label">Biryani</div>
+  <div class="item"><div class="item-dot dot-na"></div><div class="item-body"><div class="item-name">Egg Biryani</div></div><div class="item-price">₹249</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Biryani</div></div><div class="item-price">₹349</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Curry Biryani</div></div><div class="item-price">₹380</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Special Biryani</div></div><div class="item-price">₹390</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mutton Biryani</div></div><div class="item-price">₹410</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mutton Special Biryani</div></div><div class="item-price">₹480</div></div>
+
+  <div class="cat-label">Tandoori Sizzlers</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Madam Ji Sizzler</div><div class="item-desc">Tandoori Paneer + Salsa Sauce + Herb Rice + Steamed Veggies</div></div><div class="item-price">₹335</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Babu Kebab Sizzler</div><div class="item-desc">Tandoori Tikka Kebab + Herb Rice + Steamed Veggies</div></div><div class="item-price">₹350</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Big Boy Kebab Sizzler (Veg/Non-Veg)</div><div class="item-desc">Veg: Aloo + Paneer + Mushroom · Non-Veg: 2 pcs Prawn + 4 pcs Malai Chicken Kebab + Fish Kebab</div></div><div class="item-price">₹500/650</div></div>
+
+  <div class="cat-label">Tandoori Meals</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Abu Kebab</div><div class="item-desc">Smoked Tandoori Chicken + Pita Bread / Herb Rice + Arabic Garlic Sauce</div></div><div class="item-price">₹330</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Turkish Kebab</div><div class="item-desc">Chicken Marinated with Special Herbs and Bell Peppers + Fries / Rice + Pita Bread + Arabic Garlic Sauce</div></div><div class="item-price">₹355</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Dubaiwala Chacha Kebab</div><div class="item-desc">Tandoori Chicken Slices + Onion + Red Bell Pepper + Arabic Garlic Sauce + Fries (Veg/Non-Veg)</div></div><div class="item-price">₹185/200</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Moorgh Keybob</div><div class="item-desc">Chicken Marinated in Yogurt + Special Spices + Herbs + Pita Bread + Arabic Garlic Sauce</div></div><div class="item-price">₹410</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Irani Mutton Kebab</div><div class="item-desc">Mutton Marinated in Yogurt + Irani Spices + Pita Bread / Rice + Arabic Garlic Sauce</div></div><div class="item-price">₹520</div></div>
+
+  <div class="cat-label veg-label">Vegetarian Kebabs</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Dahi Kebab (6 pcs)</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Malai Paneer Kebab</div></div><div class="item-price">₹275</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Paneer Tikka Kebab</div></div><div class="item-price">₹260</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Aloo Tikka Kebab</div></div><div class="item-price">₹235</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Mushroom Tikka Kebab</div></div><div class="item-price">₹270</div></div>
+
+  <div class="cat-label nonveg-label">Non-Vegetarian Kebabs</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Fish Tikka Kebab</div></div><div class="item-price">₹385</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Prawn Tikka Kebab (5 pcs)</div></div><div class="item-price">₹650</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Tandoori Chicken (Half / Full)</div></div><div class="item-price">₹315/495</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Spicy Chicken Tikka Kebab (6 pcs)</div></div><div class="item-price">₹320</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Malai Reshmi Kebab (6 pcs)</div></div><div class="item-price">₹310</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Purani Style Butter Chicken Kebab (6 pcs)</div></div><div class="item-price">₹399</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Bihari Boti Chicken Kebab (6 pcs)</div></div><div class="item-price">₹450</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mutton Seekh Kebab</div></div><div class="item-price">₹530</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mutton Burra Kabab (4 pcs)</div></div><div class="item-price">₹520</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     INDIAN
+══════════════════════════════════ -->
+<div id="indian" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Indian</div>
+    <div class="section-sub">Curries, Rice &amp; Breads</div>
+  </div>
+
+  <div class="cat-label veg-label">Vegetarian Indian Curries</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Dal Makani</div></div><div class="item-price">₹210</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Tarka Dal Fry</div></div><div class="item-price">₹190</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Dum Aloo</div></div><div class="item-price">₹185</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Mixed Veg</div></div><div class="item-price">₹260</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Veg Malai Kofta</div></div><div class="item-price">₹260</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Palak Paneer</div></div><div class="item-price">₹295</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Paneer Butter Masala</div></div><div class="item-price">₹265</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Paneer Lababdar</div></div><div class="item-price">₹285</div></div>
+
+  <div class="cat-label nonveg-label">Non Vegetarian Curries</div>
+  <div class="item"><div class="item-dot dot-na"></div><div class="item-body"><div class="item-name">Creamy Anda Curry</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Calcutta Chicken Bharta</div></div><div class="item-price">₹285</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mummies Chicken Korma</div></div><div class="item-price">₹385</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Tikka Masala</div></div><div class="item-price">₹365</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Butter Chicken</div></div><div class="item-price">₹330</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Kadai Chicken</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mughlai Chicken Curry</div></div><div class="item-price">₹350</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mutton Roganjosh</div></div><div class="item-price">₹499</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Champaran Mutton Curry</div></div><div class="item-price">₹499</div></div>
+
+  <div class="cat-label">Rice</div>
+  <div class="item"><div class="item-body"><div class="item-name">Basmati Steamed Rice</div></div><div class="item-price">₹110</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Vegetable Pulao</div></div><div class="item-price">₹200</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Shahi Pulao</div></div><div class="item-price">₹220</div></div>
+
+  <div class="cat-label">Sides</div>
+  <div class="item"><div class="item-body"><div class="item-name">Plain Onion Salad</div></div><div class="item-price">₹60</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Laccha Onion Salad</div></div><div class="item-price">₹70</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Green Salad</div></div><div class="item-price">₹80</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Boondi Raita</div></div><div class="item-price">₹90</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Cucumber Raita</div></div><div class="item-price">₹80</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Papad</div></div><div class="item-price">₹70</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Masala Papad</div></div><div class="item-price">₹85</div></div>
+
+  <div class="cat-label">Assorted Breads</div>
+  <div class="item"><div class="item-body"><div class="item-name">Cheese Naan</div></div><div class="item-price">₹120</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Garlic Naan</div></div><div class="item-price">₹95</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Butter Naan</div></div><div class="item-price">₹90</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Naan</div></div><div class="item-price">₹80</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Kulcha</div></div><div class="item-price">₹90</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Tandoori Roti</div></div><div class="item-price">₹35</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Stuffed Naan (Keema Chicken)</div></div><div class="item-price">₹110</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     BENGALI
+══════════════════════════════════ -->
+<div id="bengali" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Gondhoraj</div>
+    <div class="section-sub">Flavours of Bengal</div>
+  </div>
+
+  <div class="cat-label">Starters &amp; Breads</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Luchi (1 pc)</div></div><div class="item-price">₹15</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Paratha (1 pc)</div></div><div class="item-price">₹35</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Koraishutir Kochuri (1 pc)</div></div><div class="item-price">₹25</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Mochar Cutlet</div></div><div class="item-price">₹240</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Bhetki Fish Fry (2 pcs)</div></div><div class="item-price">₹485</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Gondhoraj Fried Chicken</div></div><div class="item-price">₹485</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Murshidabadi Grilled Chicken</div></div><div class="item-price">₹295</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Grilled Fish</div></div><div class="item-price">₹425</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mutton Samosa (2 pcs)</div></div><div class="item-price">₹199</div></div>
+
+  <div class="cat-label">Rice &amp; Thaalis</div>
+  <div class="item"><div class="item-body"><div class="item-name">Steamed Rice (Bengali)</div></div><div class="item-price">₹225</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Basanti Pulao</div></div><div class="item-price">₹285</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Kaju Kismish Pulao</div></div><div class="item-price">₹285</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chingri Pulao</div></div><div class="item-price">₹440</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Bengali Thali (Veg / Non-Veg)</div></div><div class="item-price">₹299/599</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Bhetki Thali</div></div><div class="item-price">₹345</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Thali</div></div><div class="item-price">₹455</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mutton Thali</div></div><div class="item-price">₹415</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Green Salad</div></div><div class="item-price">₹115</div></div>
+
+  <div class="cat-label">Bengali Sides</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Jhur Jhur Aloo Bhaja</div></div><div class="item-price">₹125</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Lomba Begun Bhaja</div></div><div class="item-price">₹125</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Aam Ada Diye Moong Dal</div></div><div class="item-price">₹165</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Macher Matha Diye Moong Dal</div></div><div class="item-price">₹185</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Channar Dalna</div></div><div class="item-price">₹245</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Mochar Ghonto</div></div><div class="item-price">₹245</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Narkel Kishmish Diye Chholar Dal</div></div><div class="item-price">₹165</div></div>
+
+  <div class="cat-label nonveg-label">Bengali Fish Curries</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Bhetki Paturi (2 pcs)</div></div><div class="item-price">₹450</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chingri Malai Curry</div></div><div class="item-price">₹550</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Dab Chingri</div></div><div class="item-price">₹595</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Katla Kalia</div></div><div class="item-price">₹455</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Bhapa Elish</div></div><div class="item-price">₹615</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Bhetki Jhol Aloo Phulkopi Diye</div></div><div class="item-price">₹455</div></div>
+
+  <div class="cat-label nonveg-label">Chicken &amp; Mutton</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Murgir Jhol (4 pcs)</div></div><div class="item-price">₹460</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Kosha Mangsho</div></div><div class="item-price">₹565</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Kosha Murgi</div></div><div class="item-price">₹460</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Kacha Lanka Dhaniya Patta Murgi</div></div><div class="item-price">₹450</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chittagong Masala Murgi</div></div><div class="item-price">₹460</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Dhakai Kalo Bhuno Mangsho</div></div><div class="item-price">₹525</div></div>
+
+  <div class="cat-label">Bengali Sweets</div>
+  <div class="item"><div class="item-body"><div class="item-name">Fry Papad</div></div><div class="item-price">₹85</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Khajur Aam Shotto</div></div><div class="item-price">₹125</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Rosogolla (2 pcs)</div></div><div class="item-price">₹80</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Hot Gulab Jamun (2 pcs)</div></div><div class="item-price">₹115</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Mishti Doi</div></div><div class="item-price">₹85</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Channar Malpua</div></div><div class="item-price">₹135</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     CHINESE
+══════════════════════════════════ -->
+<div id="chinese" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Chinese</div>
+    <div class="section-sub">Starters, Dimsum &amp; Mains</div>
+  </div>
+
+  <div class="cat-label veg-label">Vegetarian Starters</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Fried Honey Chilly Potato</div></div><div class="item-price">₹185</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Crispy Mushroom Pepper Salt</div></div><div class="item-price">₹210</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Crispy Corn Pepper Salt</div></div><div class="item-price">₹185</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Crispy Chilly Baby Corn</div></div><div class="item-price">₹275</div></div>
+
+  <div class="cat-label nonveg-label">Non-Vegetarian Starters</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Dragon Shrimp Ball</div></div><div class="item-price">₹400</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Deep Fried Shrimp Popcorn</div></div><div class="item-price">₹350</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Golden Fried Prawns</div></div><div class="item-price">₹450</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chilly Hilly Chicken</div></div><div class="item-price">₹370</div></div>
+
+  <div class="cat-label">Dimsum (5 pcs) &amp; Bao (3 pcs) — Veg</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Crunchy Potato BBQ Bao</div></div><div class="item-price">₹175</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Paneer Tikka Bao</div></div><div class="item-price">₹185</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Cheese Crystal Water Chestnut Dimsum</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Crystal Mixed Veg Dimsum</div></div><div class="item-price">₹250</div></div>
+
+  <div class="cat-label">Dimsum &amp; Bao — Non-Veg</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Cheesy Prawn Dimsum</div></div><div class="item-price">₹370</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Coriander Dimsum</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chilly Oil Chicken Dimsum</div></div><div class="item-price">₹255</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Teriyaki Chicken Bao</div></div><div class="item-price">₹365</div></div>
+
+  <div class="cat-label">Main Course</div>
+  <div class="item"><div class="item-body"><div class="item-name">Manchurian</div><div class="item-desc">Paneer / Chicken / Prawn</div></div><div class="item-price">₹320/355/430</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Chilli Hakka Dry Style</div><div class="item-desc">Paneer / Chicken / Prawn (Shrimp)</div></div><div class="item-price">₹300/365/380</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Chilli Gravy</div><div class="item-desc">Paneer / Chicken / Prawn</div></div><div class="item-price">₹300/370/399</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Honey Crispy</div><div class="item-desc">Paneer / Chicken / Prawn</div></div><div class="item-price">₹300/325/450</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Schezwan</div><div class="item-desc">Paneer / Chicken / Prawn</div></div><div class="item-price">₹300/349/399</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Wok Tossed Greens</div></div><div class="item-price">₹280</div></div>
+
+  <div class="cat-label">Noodles (Veg / Chicken / Mixed)</div>
+  <div class="item"><div class="item-body"><div class="item-name">Chowmein</div></div><div class="item-price">₹280/325/430</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Stir Fried Hakka Noodles</div></div><div class="item-price">₹280/310/325</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Chilly Garlic Noodles</div></div><div class="item-price">₹280/290/352</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">American Chopsuey</div></div><div class="item-price">₹270/320/350</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Korean Noodles</div></div><div class="item-price">—/295/335</div></div>
+
+  <div class="cat-label">Fried Rice</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Veg Fried Rice</div></div><div class="item-price">₹199</div></div>
+  <div class="item"><div class="item-dot dot-na"></div><div class="item-body"><div class="item-name">Egg Fried Rice</div></div><div class="item-price">₹220</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Fried Rice</div></div><div class="item-price">₹335</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Egg Chicken Fried Rice</div></div><div class="item-price">₹345</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Mixed Fried Rice – Shrimps</div></div><div class="item-price">₹355</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Thai Style Fried Rice</div></div><div class="item-price">₹360</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     CONTINENTAL
+══════════════════════════════════ -->
+<div id="continental" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Continental</div>
+    <div class="section-sub">Starters, Pasta &amp; Pizza</div>
+  </div>
+
+  <div class="cat-label veg-label">Vegetarian Starters</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Garlic Bread</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Mozzarella Sticks</div></div><div class="item-price">₹295</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Korean Cheese Balls</div></div><div class="item-price">₹320</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Potato Wedges</div></div><div class="item-price">₹200</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Chilly Cheese Toast</div></div><div class="item-price">₹260</div></div>
+
+  <div class="cat-label nonveg-label">Non-Vegetarian Starters</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Fish Finger</div></div><div class="item-price">₹365</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Prawn Cutlet</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Strips</div></div><div class="item-price">₹300</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Wings</div></div><div class="item-price">₹295</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Cheesy Ball</div></div><div class="item-price">₹255</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Lollipop</div></div><div class="item-price">₹285</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Korean Style Chicken Lollipop</div></div><div class="item-price">₹320</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Sandwich</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Cutlet</div></div><div class="item-price">₹200</div></div>
+
+  <div class="cat-label">Pasta</div>
+  <div class="item"><div class="item-body"><div class="item-name">Esplanade White Sauce Pasta</div><div class="item-desc">Alfredo-White Sauce Penne — Corn + Brocolli + Bell Pepper + Mushroom</div></div><div class="item-price">₹280/335</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Richie Rich Red Sauce Pasta</div><div class="item-desc">Arrabiata-Rich Tomato Base Penne — Corn + Brocolli + Bell Pepper + Mushroom</div></div><div class="item-price">₹270/310</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Bolognese (Spaghetti)</div><div class="item-desc">Tomato Base – Chicken Meat Ball Pasta</div></div><div class="item-price">₹265</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Spaghetti Aglio Olio</div><div class="item-desc">Simple Rich Flavour Chilly Garlic Pasta</div></div><div class="item-price">₹210/265</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Desi Dilwala Pasta</div><div class="item-desc">Creamy Indian Style Red &amp; White Sauce Mix — Corn + Brocolli + Bell Pepper + Mushroom</div></div><div class="item-price">₹260/300</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Chicken Stroganoff</div><div class="item-desc">Creamy White Sauce Chicken with Herb Rice / Spaghetti</div></div><div class="item-price">₹320</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Mushroom Stroganoff</div><div class="item-desc">Creamy White Sauce Mushroom with Herb Rice / Spaghetti</div></div><div class="item-price">₹225</div></div>
+
+  <div class="cat-label veg-label">Vegetarian Pizza</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">S.O.H. Pizza (Veg)</div><div class="item-desc">Mozzarella + Bell Pepper + Onion + Mushroom + Corn</div></div><div class="item-price">₹290</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Margarita Pizza</div><div class="item-desc">Mozzarella Cheese, Tomato, Basil</div></div><div class="item-price">₹250</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">OMG Pizza (Veg)</div><div class="item-desc">Paneer + Onion + Jalapeno + Mushroom</div></div><div class="item-price">₹320</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Veg Garden Pizza</div><div class="item-desc">Mozzarella + Broccoli + Onion + Cherry Tomato + Red &amp; Yellow Bell Pepper + Mushroom</div></div><div class="item-price">₹260</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Paneer Peri Peri Pizza</div><div class="item-desc">Mozzarella + Peri Peri + Tossed Vegetable + Broccoli + Onion + Baby Corn + Olive + Jalapenos + Mushroom</div></div><div class="item-price">₹260</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">China Town Paneer Pizza</div><div class="item-desc">Mozzarella + Chilly Paneer + Capsicum + Onion + Red &amp; Yellow Bell Pepper</div></div><div class="item-price">₹260</div></div>
+
+  <div class="cat-label nonveg-label">Non-Vegetarian Pizza</div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">S.O.H. Pizza (Non-Veg)</div><div class="item-desc">Chicken + Bell Pepper + Onion + Mushroom + Corn</div></div><div class="item-price">₹290</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">OMG Pizza (Non-Veg)</div><div class="item-desc">BBQ Chicken + Onion + Jalapeno + Mushroom</div></div><div class="item-price">₹320</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Turkish Pizza</div><div class="item-desc">Minced Chicken + Red &amp; Yellow Bell Peppers + Black Olive + Pickled Onion + Parsley</div></div><div class="item-price">₹310</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Peri Peri Pizza</div><div class="item-desc">Chicken + Mozzarella + Peri Peri + Tossed Vegetable + Broccoli + Onion + Baby Corn + Olive + Jalapenos + Mushroom</div></div><div class="item-price">₹260</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">China Town Pizza</div><div class="item-desc">Chilly Chicken + Onion + Capsicum + Mozzarella Cheese</div></div><div class="item-price">₹320</div></div>
+  <div class="item"><div class="item-dot dot-nonveg"></div><div class="item-body"><div class="item-name">Tandoori Special Pizza</div><div class="item-desc">Chicken Tikka + Chicken Keema + Jalapenos + Cheese + Pickled Onion</div></div><div class="item-price">₹310</div></div>
+  <div class="item addon-item"><div class="item-body"><div class="item-name">Add Ons</div><div class="item-desc">Cheese +₹50 · Sweet Corn +₹15</div></div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     SOUTH INDIAN
+══════════════════════════════════ -->
+<div id="southindian" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">South Indian</div>
+    <div class="section-sub">Dosas, Idly &amp; More</div>
+  </div>
+
+  <div class="cat-label">Dosas</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Plain Dosa</div></div><div class="item-price">₹150</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Rawa Plain Dosa</div></div><div class="item-price">₹140</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Masala Dosa</div></div><div class="item-price">₹210</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Buttered Masala Dosa</div></div><div class="item-price">₹240</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Cheese Dosa</div></div><div class="item-price">₹245</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Wawa Paneer Dosa</div><div class="item-desc">Butter Masala Paneer + Dosa</div></div><div class="item-price">₹230</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Extra Gunpowder Dosa</div></div><div class="item-price">₹240</div></div>
+
+  <div class="cat-label">Idly &amp; More</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Steamed Idly</div></div><div class="item-price">₹140</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Masala Idly</div></div><div class="item-price">₹155</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Dahi Vada</div></div><div class="item-price">₹175</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Vada Dish</div></div><div class="item-price">₹130</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Mixed Uttapam</div></div><div class="item-price">₹155</div></div>
+
+  <div class="cat-label">Chola Bhature</div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Chola Bhature</div></div><div class="item-price">₹255</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Add On: Aloo Masala</div></div><div class="item-price">₹40</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Add On: Rawa Aloo Masala</div></div><div class="item-price">₹20</div></div>
+  <div class="item"><div class="item-dot dot-veg"></div><div class="item-body"><div class="item-name">Add On: Masala Chana</div></div><div class="item-price">₹40</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     BEVERAGES
+══════════════════════════════════ -->
+<div id="beverages" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Beverages</div>
+    <div class="section-sub">Shakes, Lassi &amp; More</div>
+  </div>
+
+  <div class="cat-label">Milk Base Beverages</div>
+  <div class="item"><div class="item-body"><div class="item-name">Old School Frappe Style Coffee</div></div><div class="item-price">₹210</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Brownie / Oreo / Kit Kat Milk Shake</div></div><div class="item-price">₹285</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Chocolate / Vanilla / Strawberry Milk Shake</div></div><div class="item-price">₹295</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Jangos Mangos Lassi</div><div class="item-desc">Lassi + Mango Syrup</div></div><div class="item-price">₹210</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Rosy Jee Lassi</div><div class="item-desc">Lassi + Rose Syrup</div></div><div class="item-price">₹175</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Jassi's Lassi</div><div class="item-desc">Curd + Sugar</div></div><div class="item-price">₹170</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Mango Mastani</div><div class="item-desc">Vanilla Ice Cream + Mango Ice Cream + Milk + Tutti Frutti Jelly + Mango Crush + Nuts</div></div><div class="item-price">₹235</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Butter Milk</div></div><div class="item-price">₹150</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Tandoori Chai</div></div><div class="item-price">₹99</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Hot Coffee</div></div><div class="item-price">₹199</div></div>
+
+  <div class="cat-label">Cold Drinks</div>
+  <div class="item"><div class="item-body"><div class="item-name">Fresh Lime / Rose Sharbat</div><div class="item-desc">Sabia + Chilly + Sweet</div></div><div class="item-price">₹140</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Sprite / Coke</div></div><div class="item-price">₹65</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Masala Thums Up</div></div><div class="item-price">₹80</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Mineral Water (1 Ltr)</div></div><div class="item-price">₹20</div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     CAKES
+══════════════════════════════════ -->
+<div id="cakes" class="section" hidden>
+  <div class="section-header">
+    <div class="section-title">Cakes &amp; Desserts</div>
+    <div class="section-sub">Sweet endings</div>
+  </div>
+
+  <div class="cat-label">Cake Slices</div>
+  <div class="item"><div class="item-body"><div class="item-name">Chocolate Cheese Cake</div></div><div class="item-price">₹80</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Lemon Cheese Cake</div></div><div class="item-price">₹75</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Gulab Jamun Cheese Cake</div></div><div class="item-price">₹95</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Dark Gooey Cake</div></div><div class="item-price">₹60</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Double Chocolate Parfait</div></div><div class="item-price">₹60</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Black Forest Cake</div></div><div class="item-price">₹60</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Tropical Bliss Pineapple Gateau</div></div><div class="item-price">₹65</div></div>
+
+  <div class="cat-label">Warm Desserts &amp; Specials</div>
+  <div class="item"><div class="item-body"><div class="item-name">Warm Signature Heavenly Cake</div><div class="item-desc">Served with Hot Chocolate Sauce + Vanilla Scoop</div></div><div class="item-price">₹160</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Caramel Custard</div></div><div class="item-price">₹110</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Warm Banana Tea Cake</div><div class="item-desc">Served with Scoop of Butter Scotch</div></div><div class="item-price">₹120</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Chocolate Cup Tiramisu</div></div><div class="item-price">₹120</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Celebration Cake</div><div class="item-desc">2 Scoops Vanilla + Sparkle Candle</div></div><div class="item-price">₹150</div></div>
+  <div class="item"><div class="item-body"><div class="item-name">Zing Zing Cake</div><div class="item-desc">Home Made Brownie + Hot Chocolate Sauce</div></div><div class="item-price">₹150</div></div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© 2026 Infinite Lifestyle &amp; Culture · All prices in ₹ (INR) · Subject to change</p>
+    <p>C6-187/336, Santoshpur Station Road, PS – Rabindra Nagar, Kolkata 700018</p>
+    <p>📞 +91 62931 12211 · <a href="mailto:infinitelifestyleandculture@gmail.com">infinitelifestyleandculture@gmail.com</a></p>
+    <p>#InfiniteExperience · #KolkataFineDining · #InfiniteLifestyleAndCulture</p>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastText"></span></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
